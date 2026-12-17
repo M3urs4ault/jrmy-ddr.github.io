@@ -1,6 +1,6 @@
-﻿# jrmy.dev — Software Developer
+# jrmy.dev — Software Developer
 
-I build web and desktop apps with my classmates. Most of my work so far has been in Python. I want to explore other programming languages, deepen my web development skills and try building games.
+I build web and desktop apps. Most of my work so far has been in Python. I want to explore other programming languages, deepen my web development skills and try building games.
 
 ### [SINTA COMPASS](https://github.com/jrmy-ddr/sinta-compass)
 
