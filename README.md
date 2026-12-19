@@ -2,7 +2,7 @@
 
 I’m Jeremy Adduru, a BSIT student at PUP. This portfolio brings together my own projects and the web and desktop apps I’ve worked on with teams. I want to explore other programming languages, deepen my web development skills and try building games.
 
-[Open the portfolio](https://m3urs4ault.github.io/jrmy-ddr.github.io/) · [Run the examples](https://m3urs4ault.github.io/jrmy-ddr.github.io/#projects)
+[Open the portfolio](https://m3urs4ault.github.io/) · [Run the examples](https://m3urs4ault.github.io/#projects)
 
 ![Four project cards showing a campus guide search, a fountain map, a water report and an IPv4 subnet calculation](docs/projects.png)
 
@@ -56,6 +56,6 @@ node check-portfolio.cjs
 node check-portfolio.cjs --external
 ```
 
-[GitHub Actions](https://github.com/M3urs4ault/jrmy-ddr.github.io/actions/workflows/portfolio.yml) checks keyboard focus, responsive layouts, example results, anchors and local assets. Playwright runs axe on the page and all four expanded dialogs at mobile and desktop widths. Check the artwork contrast and screen-reader announcements manually.
+[GitHub Actions](https://github.com/M3urs4ault/m3urs4ault.github.io/actions/workflows/portfolio.yml) checks keyboard focus, responsive layouts, example results, anchors and local assets. Playwright runs axe on the page and all four expanded dialogs at mobile and desktop widths. Check the artwork contrast and screen-reader announcements manually.
 
 Public links run on pushes to main, manual runs and a weekly schedule. A 403, 429 or 999 response raises a warning for manual review. Other unsuccessful responses fail the check.

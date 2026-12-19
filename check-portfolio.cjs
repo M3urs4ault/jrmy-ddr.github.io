@@ -33,6 +33,7 @@ async function checkLinks(page) {
     }
   }
   const canonical = await page.locator('link[rel="canonical"]').getAttribute('href')
+  assert.equal(canonical, 'https://m3urs4ault.github.io/')
   assert.equal(await page.locator('[property="og:url"]').getAttribute('content'), canonical)
   const image = await page.locator('[property="og:image"]').getAttribute('content')
   assert(image.startsWith(canonical) && existsSync(path.join(__dirname, image.slice(canonical.length))))
@@ -42,8 +43,8 @@ async function check() {
   const browser = await chromium.launch({ channel: process.platform === 'win32' ? 'msedge' : 'chrome' })
   try {
     const page = await browser.newPage({ reducedMotion: 'reduce' })
-    // Serve local assets under the Pages subpath so axe can read same-origin CSS.
-    const base = 'https://portfolio.test/jrmy-ddr.github.io/'
+    // Serve local assets at the Pages root so axe can read same-origin CSS.
+    const base = 'https://portfolio.test/'
     const failures = []
     page.on('pageerror', error => failures.push(error.message))
     page.on('requestfailed', request => failures.push(request.url()))
