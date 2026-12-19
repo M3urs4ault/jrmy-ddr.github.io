@@ -1,0 +1,28 @@
+name: Portfolio checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 3 * * 1'
+
+permissions:
+  contents: read
+
+jobs:
+  portfolio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Install test dependencies
+        run: npm install --no-save --no-package-lock --ignore-scripts playwright@1.66.1 axe-core@4.14.1
+      - name: Check accessibility, interactions and links
+        run: node check-portfolio.cjs ${{ github.event_name != 'pull_request' && '--external' || '' }}
